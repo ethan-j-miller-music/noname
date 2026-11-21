@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-21",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/agent-player-api",
+  "baseCommit": "4175c09e2",
+  "mode": "identity",
+  "players": 2,
+  "cardPacks": [
+    "standard"
+  ],
+  "characterPacks": [
+    "standard"
+  ],
+  "controller": "Codex external decisions through structured player actions",
+  "opponentController": "built-in AI",
+  "startedAt": "2026-11-21T15:09:17.549Z",
+  "finishedAt": "2026-11-21T15:16:20.697Z",
+  "rounds": 6,
+  "outcome": {
+    "win": true
+  },
+  "finalPlayers": [
+    {
+      "id": "n1",
+      "name": "caocao",
+      "hp": 1,
+      "dead": false,
+      "identity": "zhu"
+    },
+    {
+      "id": "n2",
+      "name": "lvmeng",
+      "hp": 0,
+      "dead": true,
+      "identity": "fan"
+    }
+  ],
+  "commands": 65,
+  "successfulReceipts": 65,
+  "failedReceipts": 0,
+  "autoEverEnabled": false,
+  "stateSnapshots": 150,
+  "rawLog": "first-game.jsonl",
+  "sha256": "598f956125db34a6f1508234fd7a6bc1498b9acf8e8ef4885575f0f66b5cf775",
+  "notes": [
+    "Startup settings and update notice were handled before play; character selection and all gameplay actions used the data API.",
+    "Raw log was captured before the delivery patch that adds choice.id and labels empty candidate waits as running.",
+    "This proves completion of this game, not deterministic replay or support for every mode/skill."
+  ]
+}

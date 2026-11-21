@@ -1,4 +1,6 @@
 */
+!agent-player/
+!agent-player/**
 !boss/**
 !cardpile/**
 !coin/**

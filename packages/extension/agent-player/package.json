@@ -1,0 +1,10 @@
+{
+	"name": "@noname-extension/agent-player",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node --check src/index.js && node --check server.mjs && node --check client.mjs && node --check start.mjs",
+		"bridge": "node server.mjs",
+		"lint": "eslint src/**/*.js server.mjs"
+	}
+}
