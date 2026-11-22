@@ -1669,7 +1669,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 						ui.roundmenu.style.display = "";
 					}
 					if (ui.backgroundMusic && !isNaN(ui.backgroundMusic.duration)) {
-						ui.backgroundMusic.play();
+						ui.backgroundMusic.play().catch(error => console.warn("音频播放失败", error));
 					}
 					hitsound_audio.remove();
 					resolve({
@@ -1904,7 +1904,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 					dialog.close();
 				}
 				if (ui.backgroundMusic && !isNaN(ui.backgroundMusic.duration)) {
-					ui.backgroundMusic.play();
+					ui.backgroundMusic.play().catch(error => console.warn("音频播放失败", error));
 				}
 			},
 			event.videoId,

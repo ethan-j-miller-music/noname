@@ -988,7 +988,7 @@ export const extensionMenu = function (connectMenu) {
 					if (dieaudiotag.error) {
 						alert("您使用的客户端不支持预览此音频！");
 					} else {
-						dieaudiotag.play();
+						dieaudiotag.play().catch(error => console.warn("音频播放失败", error));
 					}
 				});
 				dieaudiopreview.innerHTML = "播放";

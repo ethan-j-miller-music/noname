@@ -48,7 +48,7 @@ export default async function cordovaReady({ lib, game, get, _status, ui }) {
 		});
 		document.addEventListener("resume", () => {
 			if (ui.backgroundMusic && !isNaN(ui.backgroundMusic.duration)) {
-				ui.backgroundMusic.play();
+				ui.backgroundMusic.play().catch(error => console.warn("音频播放失败", error));
 			}
 		});
 		document.addEventListener("backbutton", function () {

@@ -6558,7 +6558,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 			dialog.noforcebutton = true;
 			dialog.content.innerHTML = result;
 			dialog.forcebutton = true;
-			let result2 = arguments[1];
+			const result2 = bool;
 			if (result2 == true) {
 				dialog.content.firstChild.innerHTML = "战斗胜利";
 			} else if (result2 == false) {
@@ -6622,6 +6622,10 @@ ${e instanceof Error ? e.stack : String(e)}`);
 				for (let i = 0; i < game.players.length; i++) {
 					game.players[i].setIdentity();
 				}
+			}
+			// 联机客机使用房主发送的本席位胜负，和单机一样通知结算订阅者。
+			for (let i = 0; i < lib.onover.length; i++) {
+				lib.onover[i](typeof result2 === "boolean" ? result2 : null);
 			}
 			return;
 		}

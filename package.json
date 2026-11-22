@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "tsx scripts/dev.ts",
+        "agent:dev": "node packages/extension/agent-player/start.mjs",
         "build": "tsx scripts/build.ts",
         "init:extension": "tsx scripts/initExtension.ts",
         "serve": "pnpm -F @noname/fs dev --dirname=../../dist",

@@ -179,6 +179,7 @@ export class Library {
 			return !event.skill;
 		},
 	];
+	/** @type {Array<(result: boolean | null) => void>} 单机及联机客机的本席位结算回调。 */
 	onover = [];
 	ondb = [];
 	ondb2 = [];

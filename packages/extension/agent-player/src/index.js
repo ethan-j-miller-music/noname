@@ -18,6 +18,7 @@ export function connect({ url, token }) {
 		return ids.get(object);
 	};
 	const text = value => (typeof value === "string" ? value.replace(/<[^>]*>/g, "") : "");
+	const playerLabel = player => (player.name ? get.translation(player) : "未选将");
 	const card = c => ({ id: id(c), name: c.name, label: get.translation(c), suit: c.suit, number: c.number, nature: c.nature, description: text(lib.translate[c.name + "_info"]) });
 	const finished = result => {
 		outcome = { win: result ?? null };
@@ -43,7 +44,7 @@ export function connect({ url, token }) {
 						.filter(selectable)
 						.map(c => add("card", c, { ...card(c), selected: selected(c) }))
 				: [];
-		const targets = waiting ? [...game.players, ...game.dead].filter(selectable).map(p => add("target", p, { player: id(p), label: get.translation(p), selected: selected(p) })) : [];
+		const targets = waiting ? [...game.players, ...game.dead].filter(selectable).map(p => add("target", p, { player: id(p), label: playerLabel(p), selected: selected(p) })) : [];
 		// 背面牌的 link 仍可能指向真实卡牌，标签只采用玩家界面已显示的文字。
 		const buttons = waiting ? (event.dialog?.buttons || []).filter(selectable).map(b => add("button", b, { label: b.innerText || "背面牌", selected: selected(b) })) : [];
 		const controls = [];
@@ -66,7 +67,7 @@ export function connect({ url, token }) {
 			players: [...game.players, ...game.dead].map(p => ({
 				id: id(p),
 				name: p.name,
-				label: get.translation(p),
+				label: playerLabel(p),
 				hp: p.hp,
 				maxHp: p.maxHp,
 				handCount: p.countCards("h"),
@@ -80,7 +81,7 @@ export function connect({ url, token }) {
 					.map(s => ({ name: s, label: get.translation(s), description: text(lib.translate[s + "_info"]) })),
 			})),
 			hand: me ? me.getCards("h").map(card) : [],
-			choice: waiting ? { event: event.name, type: event.type, skill: event.skill, prompt: typeof event.dialog === "string" ? text(event.dialog) : event.dialog?.innerText || text(event.prompt), cards, targets, buttons, controls } : null,
+			choice: waiting ? { event: event.name, type: event.type, skill: event.skill, prompt: event.skillDialog?.innerText || (typeof event.dialog === "string" ? text(event.dialog) : event.dialog?.innerText || text(event.prompt)), cards, targets, buttons, controls } : null,
 			log: ui.arenalog
 				? Array.from(ui.arenalog.children)
 						.slice(0, 15)
